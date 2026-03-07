@@ -1,0 +1,27 @@
+{
+    "name": "vw-style/shopping-cart",
+    "description": "PHPで作るショッピングカートシステム",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/",
+            "Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "villageworks",
+            "email": "villageworks2013@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "vlucas/phpdotenv": "^5.6",
+        "monolog/monolog": "^3.9"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "larapack/dd": "^1.1"
+    }
+}
