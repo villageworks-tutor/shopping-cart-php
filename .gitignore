@@ -23,6 +23,7 @@ Thumbs.db
 /storage/
 /cache/
 /tmp/
+/temp/
 
 # PHPStorm / Eclipse / NetBeans などのその他ゴミ
 *.iml

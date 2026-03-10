@@ -1,0 +1,13 @@
+<?php
+namespace Test\infra\service;
+
+use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+
+class ItemServiceTest extends TestCase {
+	#[Test]
+	function testHoge():void {
+		fail("未実装");
+	}
+}
