@@ -20,7 +20,7 @@ class BaseController {
 	 * 画面タイトルとコンテンツを組み込んで出力する
 	 * @param $title   タイトルバーに表示するタイトル
 	 */
-	protected function renderLayout(string $title, ?Auth $auth = null):void {
+	protected function renderLayout(string $title, array $categoryList, ?Auth $auth = null):void {
 		// $contentsを結合
 		$fullContent = implode("\n", $this->contents);
 		// コンテンツの出力
@@ -28,6 +28,7 @@ class BaseController {
 				"siteTitle" => AppConfigurations::APP_TITLE, 
 				"title"     => $title,
 				"auth"      => $auth,
+				"categories" => $categoryList,
 				"content"   => $fullContent, 
 				"base"      => Configures::BASE_PATH,
 				"copyright" => AppConfigurations::COPYRIGHT

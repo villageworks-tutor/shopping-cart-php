@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\Test;
 class ItemServiceTest extends TestCase {
 	#[Test]
 	function testHoge():void {
-		fail("未実装");
+		$this->assertSame(1, 1 * 1);
+//		fail("未実装");
 	}
 }

@@ -1,12 +1,13 @@
 <?php
 namespace App\application\entity;
 
+use App\application\entity\BaseEntity;
 use App\application\utils\StringUtils;
 
 /**
  * 商品カテゴリに関する情報を保持するEntity
  */
-class ItemEntity {
+class CategoryEntity extends BaseEntity {
 
 	/**
 	 * フィールド

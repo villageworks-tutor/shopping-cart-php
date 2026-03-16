@@ -1,10 +1,10 @@
 <?php
-namespace App\application\admin\form\dto;
+namespace App\application\dto;
 
 /**
  * 商品に関する情報を保持するDTO
  */
-class ItemDTO {
+class ItemDTO extends BaseDTO{
 
 	/**
 	 * フィールド
@@ -19,13 +19,13 @@ class ItemDTO {
 	 * @param $id					  商品ID（初期値：0）
 	 * @param $categoryCode 商品カテゴリコード
 	 * @param $name				  商品名
-	 * @param $address		  価格
+	 * @param $price   		  価格
 	 */
 	public function __construct(
 		int    $id = 0,
 		int    $categoryCode = 0,
 		string $name = "",
-		string $price = 0
+		string $price = "0"
 	) {
 		$this->id = $id;
 		$this->categoryCode = $categoryCode;

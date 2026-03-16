@@ -29,8 +29,8 @@ $base = Configures::BASE_PATH;
 
 // ルーティング設定
 $router = new Router();
-// $router->addRoute(new Route("{$base}/", AppController::class,  "index"));    // 初期画面表示
-$router->addRoute(new Route("{$base}/", ItemController::class,  "index"));    // 初期画面表示
+$router->addRoute(new Route("{$base}/", AppController::class,  "index"));    // 初期画面表示
+$router->addRoute(new Route("{$base}/items/search", ItemController::class, "search")); // 商品検索
 
 // $router->addRoute(new Route("{$base}/",               EateryController::class,  "index"));    // 初期画面表示
 // $router->addRoute(new Route("{$base}/list",           EateryController::class,  "list"));     // 地域別レストラン一覧表示

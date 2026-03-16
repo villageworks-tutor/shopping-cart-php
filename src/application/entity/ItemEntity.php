@@ -1,12 +1,13 @@
 <?php
 namespace App\application\entity;
 
+use App\application\entity\BaseEntity;
 use App\application\utils\StringUtils;
 
 /**
  * 商品に関する情報を保持するEntity
  */
-class ItemEntity {
+class ItemEntity extends BaseEntity {
 
 	/**
 	 * フィールド
@@ -54,14 +55,6 @@ class ItemEntity {
 		$this->categoryCode = $categoryCode;
 	}
 
-	public function getIdAsString():string {
-		return (string) $this->id;
-	}
-
-	public function getCategoryCodeAsString():string {
-		return (string) $this->categoryCode;
-	}
-
 	public function getName():string {
 		return $this->name;
 	}
@@ -74,8 +67,23 @@ class ItemEntity {
 		return $this->price;
 	} 
 
-	public function setPrice(int $price):void {
-		$this->price = $price;
+	public function setPrice(mixed $price):void {
+		if (!is_numeric($price)) {
+			$price = 0;
+		}
+		$this->price = (int) $price;
+	}
+
+	public function getIdAsString():string {
+		return (string) $this->id;
+	}
+
+	public function getCategoryCodeAsString():string {
+		return (string) $this->categoryCode;
+	}
+
+	public function getPriceAsString():string {
+		return (int) $this->price;
 	}
 
 	/**

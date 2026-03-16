@@ -8,6 +8,7 @@
 </head>
 <body>
 	<?php include __DIR__."/../partials/header.view.php"; ?>
+	<?php include __DIR__."/../partials/navigation.view.php"; ?>
 	<main>
 		<?= $content ?>
 	</main>

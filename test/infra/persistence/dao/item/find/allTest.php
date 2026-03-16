@@ -1,5 +1,5 @@
 <?php
-namespace Test\infra\persistence\dao\ItemDao\find;
+namespace Test\infra\persistence\dao\item\find;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -12,7 +12,7 @@ use Test\infra\persistence\dao\AssertionHelper;
 /**
  * 商品全件検索のテストクラス
  */
-class FindAllTest extends BaseTestCase {
+class AllTest extends BaseTestCase {
 
 	/** テスト対象クラス：system under test */
 	private ItemDAO $sut;
@@ -32,8 +32,8 @@ class FindAllTest extends BaseTestCase {
 	}
 
 	#[Test]
-	#[DataProvider("findAllProvider")]
-	function testFindAll(
+	#[DataProvider("allProvider")]
+	function testAll(
 		array $target
 	):void {
 		// setup
@@ -64,7 +64,10 @@ class FindAllTest extends BaseTestCase {
 
 	}
 
-	static function findAllProvider():array {
+	/**
+	 * testAllのテストパラメータを提供する
+	 */
+	static function allProvider():array {
 		return [
 			"レコードが未登録の状態で取得するリストは空リストである"
 				=> [
@@ -74,7 +77,6 @@ class FindAllTest extends BaseTestCase {
 				=> [
 					[
 						new ItemEntity(categoryCode: 103, name: "Packman", price: 3400)
-
 					]
 				],
 			"複数件レコードが格納されたされたテーブルの全レコードを取得できる"
