@@ -6,7 +6,7 @@
     "autoload": {
         "psr-4": {
             "App\\": "src/",
-            "Tests\\": "tests/"
+            "Test\\": "test/"
         }
     },
     "authors": [
@@ -22,6 +22,7 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5",
-        "larapack/dd": "^1.1"
+        "larapack/dd": "^1.1",
+        "fakerphp/faker": "^1.24"
     }
 }
