@@ -1,5 +1,8 @@
 <main>
 	<?php if ($items): ?>
+	<?php if (!$isTop && count($items) > 0): ?>
+		<p><?= count($items) ?>件の商品が見つかりました。</p>
+	<?php endif; ?>
 	<table>
 		<tr>
 			<th>NO</th>
@@ -21,5 +24,7 @@
 		</tr>
 		<?php endforeach; ?>
 	</table>
+	<?php else: ?>
+		<p>指定された商品は見つかりませんでした。</p>
 	<?php endif; ?>
 </main>

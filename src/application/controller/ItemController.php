@@ -3,14 +3,17 @@ namespace App\application\controller;
 
 use App\application\service\ItemService;
 use App\application\service\CategoryService;
-use App\application\utils\Converter;
+use App\application\model\Criteria;
 use App\infra\config\Configures;
 use App\infra\http\Request;
 use App\view\View;
 
 /**
  * 商品に関する処理を制御するController
- */
+ * 
+ * 初期表示(index)と検索表示(search)は処理が似ているが、
+ * 学習段階では処理の流れを理解しやすくするため
+ * あえてメソッドを分けて実装している。 */
 class ItemController extends BaseController {
 
 	public function search(Request $request):void {
@@ -18,26 +21,39 @@ class ItemController extends BaseController {
 		$categoryList = $this->loadCategoryList();
 
 		// リクエストパラメータを取得
-		$categoryCode = $request->query["categoryCode"] ?? 0;
+		$categoryCode = (int) ($request->query["categoryCode"] ?? 0);
+		$name = $request->query["name"] ?? "";
+
+		// 条件オブジェクトをインスタンス化
+		$criteria = new Criteria($name, $categoryCode);
+
+
 		// ItemServiceをインスタンス化
 		$service = new ItemService();
-		// リクエストパラメータによって処理を分岐
+		// リクエストパラメータによって処理を分岐：
+		// 検索条件の優先順位について、商品名検索はフォーム送信、カテゴリ検索はリンククリックで行うため
+		// リクエストとしては排他的に送信される想定とした
 		$itemDtoList = null;
-		if ($categoryCode > 0) {
+		if (!empty($name)) {
+			$itemDtoList = $service->getItemsByNameLike($name);
+			// $criteria->setName($name);
+		} elseif ($categoryCode > 0) {
 			$itemDtoList = $service->getItemsByCategory($categoryCode);
+			// $criteria->setCategory($categoryCode);
 		} else {
 			$itemDtoList = $service->getAll();
 		}
 
 		// メインコンテンツの出力
 		$title = "商品一覧";
-		$this->contents[] = (new View("main/portal/items", [
-			"base" => Configures::BASE_PATH,
+		$this->contents[] = (new View("pages/portal/items", [
+			"base"  => Configures::BASE_PATH,
 			"title" => $title,
+			"isTop" => false,
 			"items" => $itemDtoList
 		]))->render();
 		// メインコンテンツ以外のレイアウトに組み込んで出力
-		$this->renderLayout($title, $categoryList);
+		$this->renderLayout($title, $categoryList, $criteria);
 
 	}
 
@@ -54,9 +70,10 @@ class ItemController extends BaseController {
 		$itemDtoList = $service->getAll();
 		// メインコンテンツの出力
 		$title = "商品一覧";
-		$this->contents[] = (new View("main/portal/items", [
-			"base" => Configures::BASE_PATH,
+		$this->contents[] = (new View("pages/portal/items", [
+			"base"  => Configures::BASE_PATH,
 			"title" => $title,
+			"isTop" => true,
 			"items" => $itemDtoList
 		]))->render();
 		// メインコンテンツ以外のレイアウトに組み込んで出力

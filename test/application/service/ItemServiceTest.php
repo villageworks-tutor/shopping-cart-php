@@ -1,5 +1,5 @@
 <?php
-namespace Test\infra\service;
+namespace Test\application\service;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;

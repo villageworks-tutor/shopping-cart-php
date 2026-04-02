@@ -16,8 +16,9 @@ class ItemDAO extends BaseDAO {
 	/**
 	 * クラス定数：SQL文字列
 	 */
+	private const SQL_FIND_BY_NAME_LIKE     = "SELECT * FROM items WHERE name LIKE :name ORDER BY id";
 	private const SQL_FIND_BY_CATEGORY_CODE = "SELECT * FROM items WHERE category_code = :categoryCode ORDER BY id";
-	private const SQL_FIND_ALL = "SELECT * FROM items ORDER BY id";
+	private const SQL_FIND_ALL              = "SELECT * FROM items ORDER BY id";
 
 	/**
 	 * フィールド
@@ -29,6 +30,30 @@ class ItemDAO extends BaseDAO {
 	 */
 	public function __construct(?PDO $pdo = null) {
 		$this->pdo = $pdo ?? self::connect();
+	}
+
+	/**
+	 * 商品名のあいまい検索
+	 * @param  $name 検索語
+	 * @return 商品名に検索語が含まれるItemEntityインスタンスのリスト
+	 */
+	public function findByNameLike(string $name):array {
+		try {
+			// SQL実行オブジェクトを取得
+			$pstmt = $this->pdo->prepare(self::SQL_FIND_BY_NAME_LIKE);
+			// パラメータバインディング
+			$pstmt->bindValue(":name", "%{$name}%", PDO::PARAM_STR);
+			// SQLの実行
+			$pstmt->execute();
+			// 実行結果を取得
+			$records = $pstmt->fetchAll(PDO::FETCH_ASSOC);
+			// 実行結果の結果セットをItemEntityのリストに変換
+			$entityList = Converter::toEntityList($records);		
+			// ItemEntityリストを変換
+			return $entityList;
+		} catch (\PDOException $e) {
+			throw new DAOException("レコードの取得に失敗しました\n" . $e->getMessage() , $e);
+		}
 	}
 
 	/**
@@ -66,7 +91,7 @@ class ItemDAO extends BaseDAO {
 			// SQLの実行
 			$pstmt->execute();
 			// 実行結果を取得
-			$records = $pstmt->fetchAll();
+			$records = $pstmt->fetchAll(PDO::FETCH_ASSOC);
 			// 実行結果の結果セットをItemEntityのリストに変換
 			$entityList = Converter::toEntityList($records);
 			// ItemEntityリストを返却

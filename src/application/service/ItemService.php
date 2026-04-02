@@ -19,6 +19,21 @@ class ItemService extends BaseService {
 	}
 
 	/**
+	 * 商品名に検索語が含まれている商品を取得する
+	 * @param  $name 検索語
+	 * @return 商品DTOインスタンスのリスト
+	 */
+	public function getItemsByNameLike(string $name):array {
+		try {
+			$entityList = $this->dao->findByNameLike($name);
+			$dtoList = Converter::toDtoList($entityList);
+			return $dtoList;
+		} catch (DAOException $e) {
+			throw new ServiceException("商品のリスト作成に失敗しました\n" . $e->getMessage() , $e);
+		}
+	}
+
+	/**
 	 * 商品カテゴリに一致した商品を取得する
 	 * @param  $categoryCode 検索対象の商品コード
 	 * @return 商品DTOインスタンスのリスト
